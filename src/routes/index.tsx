@@ -184,7 +184,7 @@ function CTAButton({ children, dark = false }: { children: ReactNode; dark?: boo
   return (
     <a
       href={SIGNUP_URL}
-      className={`inline-flex w-full items-center justify-center gap-2.5 rounded-full px-6 py-4 text-[15px] font-semibold text-white no-underline transition duration-200 hover:-translate-y-0.5 hover:brightness-108 sm:w-auto sm:px-[26px] ${
+      className={`inline-flex w-full items-center justify-center gap-2 rounded-full px-4 py-3.5 text-[13px] font-semibold text-white no-underline transition duration-200 hover:-translate-y-0.5 hover:brightness-108 sm:w-auto sm:gap-2.5 sm:px-[26px] sm:py-4 sm:text-[15px] ${
         dark ? "bg-dark hover:bg-black" : "bg-[image:var(--grad)] shadow-[0_8px_24px_-8px_rgba(60,150,50,0.55)]"
       }`}
     >
@@ -235,7 +235,7 @@ function Hero() {
       <div className="blob -top-[140px] -right-[160px] -z-10 h-[520px] w-[520px]" />
       <div className="blob blob-b2 -bottom-[120px] -left-[200px] -z-10 h-[380px] w-[380px]" />
 
-      <div className="mx-auto grid max-w-[1160px] items-center gap-14 px-4 sm:px-6 lg:grid-cols-[1.05fr_0.95fr]">
+      <div className="mx-auto grid max-w-[1160px] items-center gap-[70px] px-4 sm:px-6 lg:grid-cols-[1.05fr_0.95fr] lg:gap-14">
         <div className="text-center lg:text-left">
           <Reveal>
             <Eyebrow>DRE automático para restaurantes</Eyebrow>
@@ -251,7 +251,7 @@ function Hero() {
             </h1>
           </Reveal>
           <Reveal delay={240}>
-            <p className="mx-auto mb-[30px] max-w-[36ch] text-[17px] leading-[1.55] text-ink2 lg:mx-0 lg:text-lg">
+            <p className="mx-auto mb-[30px] max-w-[38ch] text-[16px] leading-[1.55] text-ink2 lg:mx-0 lg:text-lg">
               Sem DRE, o resultado do mês é um chute.
             </p>
           </Reveal>
@@ -261,7 +261,7 @@ function Hero() {
         </div>
 
         {/* DRE card */}
-        <Reveal delay={300}>
+        <Reveal delay={300} className="lg:pt-7">
           <div className="relative">
             <div className="relative rounded-3xl bg-card p-[26px] shadow-[0_30px_60px_-30px_rgba(15,30,21,0.35),0_0_0_1px_var(--line)]">
               <div className="mb-[18px] flex items-center justify-between text-[13px] text-ink2">
