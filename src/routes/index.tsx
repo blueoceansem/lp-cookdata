@@ -184,7 +184,7 @@ function CTAButton({ children, dark = false }: { children: ReactNode; dark?: boo
   return (
     <a
       href={SIGNUP_URL}
-      className={`inline-flex w-full items-center justify-center gap-2 rounded-full px-4 py-3.5 text-[13px] font-semibold text-white no-underline transition duration-200 hover:-translate-y-0.5 hover:brightness-108 sm:w-auto sm:gap-2.5 sm:px-[26px] sm:py-4 sm:text-[15px] ${
+      className={`inline-flex w-full items-center justify-center gap-2 rounded-full px-4 py-3.5 text-[13px] font-semibold text-white no-underline transition duration-200 hover:-translate-y-0.5 hover:brightness-108 sm:w-auto sm:gap-2.5 sm:px-[28px] sm:py-[18px] sm:text-[16px] ${
         dark ? "bg-dark hover:bg-black" : "bg-[image:var(--grad)] shadow-[0_8px_24px_-8px_rgba(60,150,50,0.55)]"
       }`}
     >
@@ -231,7 +231,7 @@ function Nav() {
 /* ---------- Hero ---------- */
 function Hero() {
   return (
-    <header className="relative overflow-hidden pt-11 pb-20 sm:pt-[72px] sm:pb-24">
+    <header className="relative overflow-hidden pt-11 pb-20 sm:pt-[84px] sm:pb-[104px]">
       <div className="blob -top-[140px] -right-[160px] -z-10 h-[520px] w-[520px]" />
       <div className="blob blob-b2 -bottom-[120px] -left-[200px] -z-10 h-[380px] w-[380px]" />
 
@@ -241,7 +241,7 @@ function Hero() {
             <Eyebrow>DRE automático para restaurantes</Eyebrow>
           </Reveal>
           <Reveal delay={120}>
-            <h1 className="mt-4 mb-[22px] text-[clamp(28px,3vw,40px)] leading-[1.18] font-bold tracking-[-0.022em]">
+            <h1 className="mt-4 mb-[22px] text-[clamp(30px,3.7vw,56px)] leading-[1.16] font-bold tracking-[-0.022em]">
               <span className="mx-auto block max-w-[20ch] text-balance lg:mx-0">
                 Seu restaurante trabalha todo dia.
               </span>
@@ -251,7 +251,7 @@ function Hero() {
             </h1>
           </Reveal>
           <Reveal delay={240}>
-            <p className="mx-auto mb-[30px] max-w-[38ch] text-[16px] leading-[1.55] text-ink2 lg:mx-0 lg:text-lg">
+            <p className="mx-auto mb-[30px] max-w-[38ch] text-[16px] leading-[1.55] text-ink2 lg:mx-0 lg:text-[19px]">
               Sem DRE, o resultado do mês é um chute.
             </p>
           </Reveal>
