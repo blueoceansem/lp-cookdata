@@ -95,14 +95,14 @@ function CTAButton({ children, dark = false }: { children: ReactNode; dark?: boo
   return (
     <a
       href="#comecar"
-      className={`animate-cta group inline-flex items-center gap-3 rounded-full px-8 py-4 text-base font-semibold shadow-xl transition-transform hover:scale-105 ${
+      className={`animate-cta group inline-flex w-full items-center justify-center gap-2 rounded-full px-4 py-3.5 text-[13px] font-semibold shadow-xl transition-transform hover:scale-105 sm:w-auto sm:gap-3 sm:px-8 sm:py-4 sm:text-base ${
         dark
           ? "bg-primary-foreground text-leaf-deep"
           : "bg-gradient-to-r from-leaf to-leaf-deep text-primary-foreground"
       }`}
     >
       {children}
-      <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1" />
+      <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1 sm:h-5 sm:w-5" />
     </a>
   );
 }
@@ -129,7 +129,7 @@ function LandingPage() {
 function Header() {
   return (
     <header className="fixed inset-x-0 top-0 z-50 border-b border-border/60 bg-background/80 backdrop-blur-md">
-      <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
+      <div className="mx-auto flex max-w-6xl items-center justify-between px-4 sm:px-6 py-4">
         <Logo />
         <a
           href="#comecar"
@@ -151,7 +151,7 @@ function Hero() {
       <div className="blob-soft animate-drift-slow -left-40 top-1/3 h-96 w-96" />
       <div className="blob-soft animate-drift right-1/4 bottom-0 h-64 w-64 opacity-70" />
 
-      <div className="relative mx-auto grid max-w-6xl items-center gap-16 px-6 lg:grid-cols-2">
+      <div className="relative mx-auto grid max-w-6xl items-center gap-16 px-4 sm:px-6 lg:grid-cols-2">
         <div>
           <Reveal>
             <span className="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-accent px-4 py-1.5 text-xs font-semibold tracking-wide text-accent-foreground uppercase">
@@ -160,16 +160,15 @@ function Hero() {
             </span>
           </Reveal>
           <Reveal delay={120}>
-            <h1 className="mt-6 text-4xl leading-[1.08] font-extrabold tracking-tight text-ink sm:text-5xl lg:text-6xl">
-              Seu restaurante trabalha todo dia.{" "}
-              <span className="text-gradient-leaf">
-                E você não sabe se está ganhando ou perdendo dinheiro.
-              </span>
+            <h1 className="mt-6 text-[2.1rem] leading-[1.1] font-extrabold tracking-tight text-ink sm:text-5xl lg:text-[3.4rem] lg:leading-[1.06]">
+              Seu restaurante trabalha todo dia.
+              <br />
+              <span className="text-gradient-leaf">Você não sabe se ganha ou perde.</span>
             </h1>
           </Reveal>
           <Reveal delay={240}>
-            <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted-foreground">
-              Não é exagero. É a realidade de quem fecha o caixa no chute, mês após mês.
+            <p className="mt-5 max-w-md text-base leading-relaxed text-muted-foreground sm:text-lg">
+              Sem DRE, o resultado do mês é um chute.
             </p>
           </Reveal>
           <Reveal delay={360}>
@@ -228,7 +227,7 @@ function Identification() {
   return (
     <section className="relative bg-cream py-28">
       <div className="blob-soft animate-drift -right-24 top-10 h-72 w-72" />
-      <div className="relative mx-auto max-w-3xl px-6 text-center">
+      <div className="relative mx-auto max-w-3xl px-4 sm:px-6 text-center">
         <Reveal>
           <p className="text-2xl leading-relaxed font-medium text-ink sm:text-3xl">
             Você abre o restaurante cedo, fecha tarde, lida com fornecedor, com equipe, com
@@ -261,7 +260,7 @@ function Agitation() {
       <div className="blob-dark animate-drift -left-24 -top-24 h-80 w-80 opacity-50" />
       <div className="blob-dark animate-drift-slow -bottom-32 -right-20 h-96 w-96 opacity-40" />
 
-      <div className="relative mx-auto max-w-5xl px-6">
+      <div className="relative mx-auto max-w-5xl px-4 sm:px-6">
         <Reveal>
           <h2 className="max-w-3xl text-3xl leading-tight font-extrabold sm:text-4xl">
             Isso não é um detalhe. É o motivo pelo qual restaurante fecha achando que{" "}
@@ -324,7 +323,7 @@ function Solution() {
   return (
     <section className="relative py-28">
       <div className="blob-soft animate-drift-slow -left-32 bottom-0 h-96 w-96" />
-      <div className="relative mx-auto max-w-6xl px-6">
+      <div className="relative mx-auto max-w-6xl px-4 sm:px-6">
         <Reveal>
           <h2 className="mx-auto max-w-3xl text-center text-3xl leading-tight font-extrabold text-ink sm:text-4xl">
             O Cookdata transforma <span className="text-gradient-leaf">nota fiscal em DRE pronto</span>, automaticamente. Você para de trabalhar no
@@ -408,7 +407,7 @@ function HowItWorks() {
   return (
     <section className="relative bg-cream py-28">
       <div className="blob-soft animate-drift -right-28 top-16 h-80 w-80" />
-      <div className="relative mx-auto max-w-6xl px-6">
+      <div className="relative mx-auto max-w-6xl px-4 sm:px-6">
         <Reveal>
           <h2 className="text-center text-3xl font-extrabold text-ink sm:text-4xl">
             Simples de verdade: <span className="text-gradient-leaf">3 passos</span>
@@ -450,7 +449,7 @@ function NotAnotherSystem() {
   return (
     <section className="relative overflow-hidden bg-ink py-28 text-primary-foreground">
       <div className="blob-dark animate-drift -right-24 -top-24 h-80 w-80 opacity-50" />
-      <div className="relative mx-auto max-w-3xl px-6 text-center">
+      <div className="relative mx-auto max-w-3xl px-4 sm:px-6 text-center">
         <Reveal>
           <h2 className="text-3xl leading-tight font-extrabold sm:text-4xl">
             Não é <span className="text-leaf">"mais um sistema pra aprender"</span>
@@ -488,7 +487,7 @@ function Differentiator() {
   return (
     <section className="relative py-28">
       <div className="blob-soft animate-drift-slow -left-24 top-20 h-72 w-72" />
-      <div className="relative mx-auto max-w-5xl px-6">
+      <div className="relative mx-auto max-w-5xl px-4 sm:px-6">
         <Reveal>
           <h2 className="text-center text-3xl font-extrabold text-ink sm:text-4xl">
             Diferente do que já existe <span className="text-gradient-leaf">no mercado</span>
@@ -552,7 +551,7 @@ function FAQ() {
   return (
     <section className="relative bg-cream py-28">
       <div className="blob-soft animate-drift -right-24 bottom-10 h-72 w-72" />
-      <div className="relative mx-auto max-w-3xl px-6">
+      <div className="relative mx-auto max-w-3xl px-4 sm:px-6">
         <Reveal>
           <h2 className="text-center text-3xl font-extrabold text-ink sm:text-4xl">
             Perguntas de quem está <span className="text-gradient-leaf">quase decidindo</span>
@@ -586,7 +585,7 @@ function FinalCTA() {
       <div className="blob-dark animate-drift-slow -bottom-36 -right-28 h-[26rem] w-[26rem] opacity-50" />
       <div className="blob animate-drift left-1/3 bottom-0 h-48 w-48 opacity-30" />
 
-      <div className="relative mx-auto max-w-3xl px-6 text-center">
+      <div className="relative mx-auto max-w-3xl px-4 sm:px-6 text-center">
         <Reveal>
           <img src={logoAsset.url} alt="" className="mx-auto h-16 w-16" />
         </Reveal>
@@ -609,7 +608,7 @@ function FinalCTA() {
 function Footer() {
   return (
     <footer className="border-t border-primary-foreground/10 bg-ink py-10 text-primary-foreground/60">
-      <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-6 px-6 sm:flex-row">
+      <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-6 px-4 sm:px-6 sm:flex-row">
         <Logo dark />
         <p className="text-sm">© {new Date().getFullYear()} Cookdata. Todos os direitos reservados.</p>
       </div>
