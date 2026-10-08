@@ -95,14 +95,14 @@ function CTAButton({ children, dark = false }: { children: ReactNode; dark?: boo
   return (
     <a
       href="#comecar"
-      className={`animate-cta group inline-flex items-center gap-3 rounded-full px-6 py-3.5 text-sm font-semibold shadow-xl transition-transform hover:scale-105 sm:px-8 sm:py-4 sm:text-base ${
+      className={`animate-cta group inline-flex items-center justify-center gap-2 rounded-full px-5 py-3.5 text-[13px] font-semibold shadow-xl transition-transform hover:scale-105 sm:gap-3 sm:px-8 sm:py-4 sm:text-base ${
         dark
           ? "bg-primary-foreground text-leaf-deep"
           : "bg-gradient-to-r from-leaf to-leaf-deep text-primary-foreground"
       }`}
     >
       {children}
-      <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1" />
+      <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1 sm:h-5 sm:w-5" />
     </a>
   );
 }
