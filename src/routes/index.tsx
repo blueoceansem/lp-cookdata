@@ -129,7 +129,7 @@ function LandingPage() {
 function Header() {
   return (
     <header className="fixed inset-x-0 top-0 z-50 border-b border-border/60 bg-background/80 backdrop-blur-md">
-      <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
+      <div className="mx-auto flex max-w-6xl items-center justify-between px-4 sm:px-6 py-4">
         <Logo />
         <a
           href="#comecar"
@@ -151,7 +151,7 @@ function Hero() {
       <div className="blob-soft animate-drift-slow -left-40 top-1/3 h-96 w-96" />
       <div className="blob-soft animate-drift right-1/4 bottom-0 h-64 w-64 opacity-70" />
 
-      <div className="relative mx-auto grid max-w-6xl items-center gap-16 px-6 lg:grid-cols-2">
+      <div className="relative mx-auto grid max-w-6xl items-center gap-16 px-4 sm:px-6 lg:grid-cols-2">
         <div>
           <Reveal>
             <span className="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-accent px-4 py-1.5 text-xs font-semibold tracking-wide text-accent-foreground uppercase">
@@ -227,7 +227,7 @@ function Identification() {
   return (
     <section className="relative bg-cream py-28">
       <div className="blob-soft animate-drift -right-24 top-10 h-72 w-72" />
-      <div className="relative mx-auto max-w-3xl px-6 text-center">
+      <div className="relative mx-auto max-w-3xl px-4 sm:px-6 text-center">
         <Reveal>
           <p className="text-2xl leading-relaxed font-medium text-ink sm:text-3xl">
             Você abre o restaurante cedo, fecha tarde, lida com fornecedor, com equipe, com
@@ -449,7 +449,7 @@ function NotAnotherSystem() {
   return (
     <section className="relative overflow-hidden bg-ink py-28 text-primary-foreground">
       <div className="blob-dark animate-drift -right-24 -top-24 h-80 w-80 opacity-50" />
-      <div className="relative mx-auto max-w-3xl px-6 text-center">
+      <div className="relative mx-auto max-w-3xl px-4 sm:px-6 text-center">
         <Reveal>
           <h2 className="text-3xl leading-tight font-extrabold sm:text-4xl">
             Não é <span className="text-leaf">"mais um sistema pra aprender"</span>
@@ -585,7 +585,7 @@ function FinalCTA() {
       <div className="blob-dark animate-drift-slow -bottom-36 -right-28 h-[26rem] w-[26rem] opacity-50" />
       <div className="blob animate-drift left-1/3 bottom-0 h-48 w-48 opacity-30" />
 
-      <div className="relative mx-auto max-w-3xl px-6 text-center">
+      <div className="relative mx-auto max-w-3xl px-4 sm:px-6 text-center">
         <Reveal>
           <img src={logoAsset.url} alt="" className="mx-auto h-16 w-16" />
         </Reveal>
@@ -608,7 +608,7 @@ function FinalCTA() {
 function Footer() {
   return (
     <footer className="border-t border-primary-foreground/10 bg-ink py-10 text-primary-foreground/60">
-      <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-6 px-6 sm:flex-row">
+      <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-6 px-4 sm:px-6 sm:flex-row">
         <Logo dark />
         <p className="text-sm">© {new Date().getFullYear()} Cookdata. Todos os direitos reservados.</p>
       </div>
