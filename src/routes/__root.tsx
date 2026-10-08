@@ -78,16 +78,30 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Lovable App" },
-      { name: "description", content: "Lovable Generated Project" },
-      { name: "author", content: "Lovable" },
-      { property: "og:title", content: "Lovable App" },
-      { property: "og:description", content: "Lovable Generated Project" },
+      { title: "Cookdata — DRE automático para restaurantes" },
+      {
+        name: "description",
+        content:
+          "O Cookdata transforma nota fiscal em DRE pronto, automaticamente. Pare de fechar o mês sem saber se ganhou ou perdeu.",
+      },
+      { name: "author", content: "Cookdata" },
+      { property: "og:title", content: "Cookdata — DRE automático para restaurantes" },
+      {
+        property: "og:description",
+        content:
+          "Nota fiscal vira DRE pronto, sem planilha e sem contador. Veja se seu restaurante está lucrando de verdade.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:site", content: "@Lovable" },
     ],
     links: [
+      { rel: "preconnect", href: "https://fonts.googleapis.com" },
+      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
+      {
+        rel: "stylesheet",
+        href: "https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap",
+      },
       {
         rel: "stylesheet",
         href: appCss,
