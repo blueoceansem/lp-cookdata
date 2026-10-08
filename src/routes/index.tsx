@@ -141,17 +141,17 @@ function BillIcon({ className = "h-[22px] w-[22px]" }: { className?: string }) {
   );
 }
 
-function XIcon({ className = "h-[22px] w-[22px]" }: { className?: string }) {
+function XIcon({ className = "" }: { className?: string }) {
   return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="#5F7767" strokeWidth="2.4" className={className}>
+    <svg viewBox="0 0 24 24" fill="none" stroke="#5F7767" strokeWidth="2.4" className={`h-[22px] w-[22px] ${className}`}>
       <path d="M6 6l12 12M18 6L6 18" />
     </svg>
   );
 }
 
-function CheckIcon({ className = "h-[22px] w-[22px]" }: { className?: string }) {
+function CheckIcon({ className = "" }: { className?: string }) {
   return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="#1F6E3C" strokeWidth="2.6" className={className}>
+    <svg viewBox="0 0 24 24" fill="none" stroke="#1F6E3C" strokeWidth="2.6" className={`h-[22px] w-[22px] ${className}`}>
       <path d="M4 12l5 5L20 6" />
     </svg>
   );
