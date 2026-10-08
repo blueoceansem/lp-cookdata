@@ -304,7 +304,7 @@ function Hero() {
             </div>
 
             {/* floating: voice wave */}
-            <div className="absolute -bottom-[34px] left-2 flex items-center gap-3 rounded-2xl bg-dark px-4 py-3.5 text-cream shadow-[0_20px_40px_-20px_rgba(0,0,0,0.5)] sm:-left-[34px] sm:-bottom-[30px]">
+            <div className="absolute -bottom-[48px] left-2 flex items-center gap-3 rounded-2xl bg-dark px-4 py-3.5 text-cream shadow-[0_20px_40px_-20px_rgba(0,0,0,0.5)] sm:-bottom-[30px] sm:-left-[34px]">
               <span className="grid h-[34px] w-[34px] flex-none place-items-center rounded-full bg-leaf">
                 <MicIcon className="h-4 w-4 text-white" />
               </span>
