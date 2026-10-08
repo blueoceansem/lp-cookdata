@@ -241,14 +241,19 @@ function Hero() {
             <Eyebrow>DRE automático para restaurantes</Eyebrow>
           </Reveal>
           <Reveal delay={120}>
-            <h1 className="mt-5 mb-[22px] text-[clamp(40px,5.4vw,68px)] leading-[1.12] font-bold tracking-[-0.025em]">
-              Seu restaurante trabalha todo dia.
-              <br />
-              <span className="text-gradient-leaf">Você não sabe se ganha ou perde.</span>
+            <h1 className="mt-4 mb-[22px] text-[clamp(28px,3vw,40px)] leading-[1.18] font-bold tracking-[-0.022em]">
+              <span className="mx-auto block max-w-[20ch] text-balance lg:mx-0">
+                Seu restaurante trabalha todo dia.
+              </span>
+              <span className="text-gradient-leaf mx-auto mt-1 block max-w-[20ch] text-balance lg:mx-0">
+                Você não sabe se ganha ou perde.
+              </span>
             </h1>
           </Reveal>
           <Reveal delay={240}>
-            <p className="mb-[34px] text-xl text-ink2">Sem DRE, o resultado do mês é um chute.</p>
+            <p className="mx-auto mb-[30px] max-w-[36ch] text-[17px] leading-[1.55] text-ink2 lg:mx-0 lg:text-lg">
+              Sem DRE, o resultado do mês é um chute.
+            </p>
           </Reveal>
           <Reveal delay={360}>
             <CTAButton>Quero saber se estou lucrando de verdade</CTAButton>
