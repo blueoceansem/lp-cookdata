@@ -94,7 +94,7 @@ function Logo({ dark = false }: { dark?: boolean }) {
 function CTAButton({ children, dark = false }: { children: ReactNode; dark?: boolean }) {
   return (
     <a
-      href="#comecar"
+      href="https://cookdata.app/auth?mode=signup"
       className={`animate-cta group inline-flex w-full items-center justify-center gap-2 rounded-full px-4 py-3.5 text-[13px] font-semibold shadow-xl transition-transform hover:scale-105 sm:w-auto sm:gap-3 sm:px-8 sm:py-4 sm:text-base ${
         dark
           ? "bg-primary-foreground text-leaf-deep"
@@ -132,7 +132,7 @@ function Header() {
       <div className="mx-auto flex max-w-6xl items-center justify-between px-4 sm:px-6 py-4">
         <Logo />
         <a
-          href="#comecar"
+          href="https://cookdata.app/auth?mode=signup"
           className="rounded-full bg-gradient-to-r from-leaf to-leaf-deep px-6 py-2.5 text-sm font-semibold text-primary-foreground shadow-lg transition-transform hover:scale-105"
         >
           Começar agora
