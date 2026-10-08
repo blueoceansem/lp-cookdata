@@ -95,7 +95,7 @@ function CTAButton({ children, dark = false }: { children: ReactNode; dark?: boo
   return (
     <a
       href="#comecar"
-      className={`animate-cta group inline-flex items-center justify-center gap-2 rounded-full px-5 py-3.5 text-[13px] font-semibold shadow-xl transition-transform hover:scale-105 sm:gap-3 sm:px-8 sm:py-4 sm:text-base ${
+      className={`animate-cta group inline-flex w-full items-center justify-center gap-2 rounded-full px-4 py-3.5 text-[13px] font-semibold shadow-xl transition-transform hover:scale-105 sm:w-auto sm:gap-3 sm:px-8 sm:py-4 sm:text-base ${
         dark
           ? "bg-primary-foreground text-leaf-deep"
           : "bg-gradient-to-r from-leaf to-leaf-deep text-primary-foreground"
