@@ -160,16 +160,15 @@ function Hero() {
             </span>
           </Reveal>
           <Reveal delay={120}>
-            <h1 className="mt-6 text-4xl leading-[1.08] font-extrabold tracking-tight text-ink sm:text-5xl lg:text-6xl">
-              Seu restaurante trabalha todo dia.{" "}
-              <span className="text-gradient-leaf">
-                E você não sabe se está ganhando ou perdendo dinheiro.
-              </span>
+            <h1 className="mt-6 text-[2.1rem] leading-[1.1] font-extrabold tracking-tight text-ink sm:text-5xl lg:text-[3.4rem] lg:leading-[1.06]">
+              Seu restaurante trabalha todo dia.
+              <br />
+              <span className="text-gradient-leaf">Você não sabe se ganha ou perde.</span>
             </h1>
           </Reveal>
           <Reveal delay={240}>
-            <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted-foreground">
-              Não é exagero. É a realidade de quem fecha o caixa no chute, mês após mês.
+            <p className="mt-5 max-w-md text-base leading-relaxed text-muted-foreground sm:text-lg">
+              Sem DRE, o resultado do mês é sempre um chute.
             </p>
           </Reveal>
           <Reveal delay={360}>
