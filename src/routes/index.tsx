@@ -1,19 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useRef, type CSSProperties, type ReactNode } from "react";
-import {
-  FileText,
-  Banknote,
-  Flame,
-  Mic,
-  Wallet,
-  Camera,
-  Sparkles,
-  ClipboardList,
-  ArrowRight,
-  Check,
-} from "lucide-react";
 
 import logoAsset from "@/assets/cookdata-icon.png.asset.json";
+
+const SIGNUP_URL = "https://cookdata.app/auth?mode=signup";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -78,176 +68,278 @@ function Reveal({
   );
 }
 
-function Logo({ dark = false }: { dark?: boolean }) {
+/* ---------- Inline icons (same strokes as the reference design) ---------- */
+function ArrowIcon({ className = "h-[18px] w-[18px]" }: { className?: string }) {
   return (
-    <div className="flex items-center gap-2.5">
-      <img src={logoAsset.url} alt="Cookdata" className="h-9 w-9" />
-      <span
-        className={`text-xl font-bold tracking-tight ${dark ? "text-primary-foreground" : "text-ink"}`}
-      >
-        Cookdata
-      </span>
-    </div>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" className={className}>
+      <path d="M5 12h14M13 6l6 6-6 6" />
+    </svg>
+  );
+}
+
+function ReceiptIcon({ className = "h-5 w-5" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className={className}>
+      <rect x="5" y="3" width="14" height="18" rx="2" />
+      <path d="M9 8h6M9 12h6M9 16h3" />
+    </svg>
+  );
+}
+
+function MicIcon({ className = "h-4 w-4" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" className={className}>
+      <rect x="9" y="3" width="6" height="11" rx="3" />
+      <path d="M5 11a7 7 0 0014 0M12 18v3" />
+    </svg>
+  );
+}
+
+function SunIcon({ className = "h-[34px] w-[34px]" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className={className}>
+      <circle cx="12" cy="12" r="4" />
+      <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
+    </svg>
+  );
+}
+
+function ChartIcon({ className = "h-[22px] w-[22px]" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className={className}>
+      <path d="M4 19V11M10 19V5M16 19v-6M22 19H2" />
+    </svg>
+  );
+}
+
+function CardIcon({ className = "h-[22px] w-[22px]" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className={className}>
+      <rect x="2" y="5" width="20" height="14" rx="2" />
+      <path d="M2 10h20M6 15h4" />
+    </svg>
+  );
+}
+
+function GridIcon({ className = "h-[22px] w-[22px]" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className={className}>
+      <rect x="3" y="3" width="7" height="7" rx="1" />
+      <rect x="14" y="3" width="7" height="7" rx="1" />
+      <rect x="3" y="14" width="7" height="7" rx="1" />
+      <rect x="14" y="14" width="7" height="7" rx="1" />
+    </svg>
+  );
+}
+
+function BillIcon({ className = "h-[22px] w-[22px]" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className={className}>
+      <path d="M6 2h12v20l-3-2-3 2-3-2-3 2z" />
+      <path d="M9 7h6M9 11h6M9 15h4" />
+    </svg>
+  );
+}
+
+function XIcon({ className = "h-[22px] w-[22px]" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="#5F7767" strokeWidth="2.4" className={className}>
+      <path d="M6 6l12 12M18 6L6 18" />
+    </svg>
+  );
+}
+
+function CheckIcon({ className = "h-[22px] w-[22px]" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="#1F6E3C" strokeWidth="2.6" className={className}>
+      <path d="M4 12l5 5L20 6" />
+    </svg>
+  );
+}
+
+/* ---------- Shared bits ---------- */
+function Logo({ className = "text-[22px]" }: { className?: string }) {
+  return (
+    <a href="#" className={`flex items-center gap-2.5 font-bold no-underline ${className}`}>
+      <img src={logoAsset.url} alt="" width={30} height={30} className="h-[30px] w-[30px]" />
+      Cookdata
+    </a>
+  );
+}
+
+function Eyebrow({ children, light = false }: { children: ReactNode; light?: boolean }) {
+  return (
+    <span
+      className={`inline-flex items-center gap-2 text-xs font-semibold tracking-[0.14em] uppercase ${
+        light ? "text-[#8FDB72]" : "text-leaf"
+      }`}
+    >
+      <span className="h-0.5 w-[22px] bg-current" />
+      {children}
+    </span>
   );
 }
 
 function CTAButton({ children, dark = false }: { children: ReactNode; dark?: boolean }) {
   return (
     <a
-      href="https://cookdata.app/auth?mode=signup"
-      className={`animate-cta group inline-flex w-full items-center justify-center gap-2 rounded-full px-4 py-3.5 text-[13px] font-semibold shadow-xl transition-transform hover:scale-105 sm:w-auto sm:gap-3 sm:px-8 sm:py-4 sm:text-base ${
-        dark
-          ? "bg-primary-foreground text-leaf-deep"
-          : "bg-gradient-to-r from-leaf to-leaf-deep text-primary-foreground"
+      href={SIGNUP_URL}
+      className={`inline-flex w-full items-center justify-center gap-2.5 rounded-full px-6 py-4 text-[15px] font-semibold text-white no-underline transition duration-200 hover:-translate-y-0.5 hover:brightness-108 sm:w-auto sm:px-[26px] ${
+        dark ? "bg-dark hover:bg-black" : "bg-[image:var(--grad)] shadow-[0_8px_24px_-8px_rgba(60,150,50,0.55)]"
       }`}
     >
       {children}
-      <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1 sm:h-5 sm:w-5" />
+      <ArrowIcon />
     </a>
   );
 }
 
 function LandingPage() {
   return (
-    <div className="overflow-x-clip bg-background text-foreground">
-      <Header />
+    <div className="overflow-x-clip bg-bg text-ink">
+      <Nav />
       <Hero />
-      <Identification />
-      <Agitation />
-      <Solution />
-      <HowItWorks />
-      <NotAnotherSystem />
-      <Differentiator />
+      <Story />
+      <Problem />
+      <Features />
+      <Steps />
+      <Why />
       <FAQ />
-      <FinalCTA />
+      <Final />
       <Footer />
     </div>
   );
 }
 
-/* ---------- Header ---------- */
-function Header() {
+/* ---------- Nav ---------- */
+function Nav() {
   return (
-    <header className="fixed inset-x-0 top-0 z-50 border-b border-border/60 bg-background/80 backdrop-blur-md">
-      <div className="mx-auto flex max-w-6xl items-center justify-between px-4 sm:px-6 py-4">
+    <nav className="sticky top-0 z-50 border-b border-line bg-bg/85 backdrop-blur-md">
+      <div className="mx-auto flex h-[68px] max-w-[1160px] items-center justify-between px-4 sm:px-6">
         <Logo />
         <a
-          href="https://cookdata.app/auth?mode=signup"
-          className="rounded-full bg-gradient-to-r from-leaf to-leaf-deep px-6 py-2.5 text-sm font-semibold text-primary-foreground shadow-lg transition-transform hover:scale-105"
+          href={SIGNUP_URL}
+          className="inline-flex items-center rounded-full bg-[image:var(--grad)] px-4 py-2.5 text-sm font-semibold text-white no-underline transition duration-200 hover:-translate-y-0.5 hover:brightness-108 sm:px-5 sm:text-[15px]"
         >
           Começar agora
         </a>
       </div>
-    </header>
+    </nav>
   );
 }
 
-/* ---------- 1. Hero ---------- */
+/* ---------- Hero ---------- */
 function Hero() {
   return (
-    <section className="relative flex min-h-screen items-center pt-24 pb-16">
-      {/* organic blobs */}
-      <div className="blob animate-drift -right-32 -top-24 h-[28rem] w-[28rem] opacity-60" />
-      <div className="blob-soft animate-drift-slow -left-40 top-1/3 h-96 w-96" />
-      <div className="blob-soft animate-drift right-1/4 bottom-0 h-64 w-64 opacity-70" />
+    <header className="relative overflow-hidden pt-11 pb-20 sm:pt-[72px] sm:pb-24">
+      <div className="blob -top-[140px] -right-[160px] -z-10 h-[520px] w-[520px]" />
+      <div className="blob blob-b2 -bottom-[120px] -left-[200px] -z-10 h-[380px] w-[380px]" />
 
-      <div className="relative mx-auto grid max-w-6xl items-center gap-16 px-4 sm:px-6 lg:grid-cols-2">
-        <div>
+      <div className="mx-auto grid max-w-[1160px] items-center gap-14 px-4 sm:px-6 lg:grid-cols-[1.05fr_0.95fr]">
+        <div className="text-center lg:text-left">
           <Reveal>
-            <span className="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-accent px-4 py-1.5 text-xs font-semibold tracking-wide text-accent-foreground uppercase">
-              <Sparkles className="h-3.5 w-3.5" />
-              DRE automático para restaurantes
-            </span>
+            <Eyebrow>DRE automático para restaurantes</Eyebrow>
           </Reveal>
           <Reveal delay={120}>
-            <h1 className="mt-6 text-[2.1rem] leading-[1.1] font-extrabold tracking-tight text-ink sm:text-5xl lg:text-[3.4rem] lg:leading-[1.06]">
+            <h1 className="mt-5 mb-[22px] text-[clamp(40px,5.4vw,68px)] leading-[1.12] font-bold tracking-[-0.025em]">
               Seu restaurante trabalha todo dia.
               <br />
               <span className="text-gradient-leaf">Você não sabe se ganha ou perde.</span>
             </h1>
           </Reveal>
           <Reveal delay={240}>
-            <p className="mt-5 max-w-md text-base leading-relaxed text-muted-foreground sm:text-lg">
-              Sem DRE, o resultado do mês é um chute.
-            </p>
+            <p className="mb-[34px] text-xl text-ink2">Sem DRE, o resultado do mês é um chute.</p>
           </Reveal>
           <Reveal delay={360}>
-            <div className="mt-10">
-              <CTAButton>Quero saber se estou lucrando de verdade</CTAButton>
-            </div>
+            <CTAButton>Quero saber se estou lucrando de verdade</CTAButton>
           </Reveal>
         </div>
 
-        {/* Hero visual: DRE card mock */}
-        <Reveal delay={300} className="hidden lg:block">
+        {/* DRE card */}
+        <Reveal delay={300}>
           <div className="relative">
-            <div className="blob-dark animate-drift-slow absolute -top-10 -right-10 h-40 w-40 opacity-80" />
-            <div className="relative rounded-[2.5rem] border border-border bg-card p-8 shadow-2xl">
-              <div className="flex items-center justify-between">
-                <p className="text-sm font-semibold text-muted-foreground">DRE · Outubro</p>
-                <span className="rounded-full bg-accent px-3 py-1 text-xs font-semibold text-accent-foreground">
-                  Atualizado agora
+            <div className="relative rounded-3xl bg-card p-[26px] shadow-[0_30px_60px_-30px_rgba(15,30,21,0.35),0_0_0_1px_var(--line)]">
+              <div className="mb-[18px] flex items-center justify-between text-[13px] text-ink2">
+                <b className="text-base font-semibold text-ink">DRE</b>
+                <span className="rounded-full bg-herb-l px-2.5 py-[5px] text-xs font-semibold text-herb">
+                  ● ao vivo
                 </span>
               </div>
-              <p className="mt-6 text-xs font-medium tracking-wide text-muted-foreground uppercase">
-                Resultado líquido
-              </p>
-              <p className="mt-1 text-5xl font-extrabold text-gradient-leaf">R$ 18.420</p>
-              <div className="mt-8 space-y-4">
-                {[
-                  { label: "Receita bruta", value: "R$ 96.300", w: "92%" },
-                  { label: "Custos (CMV)", value: "R$ 34.100", w: "58%" },
-                  { label: "Despesas fixas", value: "R$ 28.750", w: "46%" },
-                  { label: "Impostos e taxas", value: "R$ 15.030", w: "30%" },
-                ].map((row) => (
-                  <div key={row.label}>
-                    <div className="flex justify-between text-sm">
-                      <span className="text-muted-foreground">{row.label}</span>
-                      <span className="font-semibold text-ink">{row.value}</span>
-                    </div>
-                    <div className="mt-1.5 h-2 overflow-hidden rounded-full bg-muted">
-                      <div
-                        className="h-full rounded-full bg-gradient-to-r from-leaf to-leaf-deep"
-                        style={{ width: row.w }}
-                      />
-                    </div>
-                  </div>
-                ))}
+              {[
+                { label: "Receita bruta", value: "R$ 84.320", neg: false },
+                { label: "Taxas maquininha", value: "− R$ 2.108", neg: true },
+                { label: "Insumos (CMV)", value: "− R$ 29.512", neg: true },
+                { label: "Folha + fixos", value: "− R$ 38.940", neg: true },
+              ].map((row) => (
+                <div
+                  key={row.label}
+                  className="flex justify-between border-b border-dashed border-line py-[11px] text-[15px]"
+                >
+                  <span>{row.label}</span>
+                  <span
+                    className={`font-medium tabular-nums ${row.neg ? "text-[#B4473A]" : ""}`}
+                  >
+                    {row.value}
+                  </span>
+                </div>
+              ))}
+              <div className="flex justify-between pt-4 text-lg font-bold">
+                <span>Resultado</span>
+                <span className="tabular-nums text-herb">R$ 13.760</span>
               </div>
+              <div className="mt-1.5 h-2 overflow-hidden rounded-[9px] bg-bg2">
+                <i className="bar-grow block h-full w-0 rounded-[9px] bg-herb" />
+              </div>
+            </div>
+
+            {/* floating: NF-e → DRE */}
+            <div className="absolute -top-[26px] right-2 flex items-center gap-3 rounded-2xl bg-[image:var(--grad)] px-4 py-3.5 text-[13px] text-white shadow-[0_20px_40px_-20px_rgba(0,0,0,0.5)] sm:-right-5">
+              <ReceiptIcon />
+              NF-e → DRE
+            </div>
+
+            {/* floating: voice wave */}
+            <div className="absolute -bottom-[34px] left-2 flex items-center gap-3 rounded-2xl bg-dark px-4 py-3.5 text-cream shadow-[0_20px_40px_-20px_rgba(0,0,0,0.5)] sm:-left-[34px] sm:-bottom-[30px]">
+              <span className="grid h-[34px] w-[34px] flex-none place-items-center rounded-full bg-leaf">
+                <MicIcon className="h-4 w-4 text-white" />
+              </span>
+              <span className="flex h-5 items-center gap-[3px]">
+                {[0, 1, 2, 3, 4, 5].map((i) => (
+                  <i
+                    key={i}
+                    className="wave-bar"
+                    style={{ animationDelay: `${i * 0.1}s` }}
+                  />
+                ))}
+              </span>
             </div>
           </div>
         </Reveal>
       </div>
-    </section>
+    </header>
   );
 }
 
-/* ---------- 2. Identificação ---------- */
-function Identification() {
+/* ---------- Story (dark) ---------- */
+function Story() {
   return (
-    <section className="relative bg-cream py-28">
-      <div className="blob-soft animate-drift -right-24 top-10 h-72 w-72" />
-      <div className="relative mx-auto max-w-3xl px-4 sm:px-6 text-center">
-        <Reveal>
-          <p className="text-2xl leading-relaxed font-medium text-ink sm:text-3xl">
-            Você abre o restaurante cedo, fecha tarde, lida com fornecedor, com equipe, com
-            cliente — e no fim do mês, se alguém te perguntar{" "}
-            <span className="text-gradient-leaf font-bold">quanto sobrou de verdade</span>,
-            você não sabe responder com certeza.
-          </p>
-        </Reveal>
-        <Reveal delay={200}>
-          <p className="mt-8 text-lg text-muted-foreground">
-            Não é falta de esforço. É que ninguém te deu uma forma simples de enxergar isso.
-          </p>
-        </Reveal>
-      </div>
+    <section className="bg-dark py-[76px] text-cream sm:py-[110px]">
+      <Reveal className="mx-auto max-w-[820px] px-4 text-center sm:px-6">
+        <p className="text-[clamp(26px,3.2vw,38px)] leading-[1.3] font-medium tracking-[-0.01em]">
+          Você abre o restaurante cedo, fecha tarde, lida com fornecedor, com equipe, com
+          cliente — e no fim do mês, se alguém te perguntar quanto sobrou de verdade,{" "}
+          <span className="text-[#8FDB72]">você não sabe responder com certeza.</span>
+        </p>
+        <p className="mt-7 border-t-[3px] border-leaf pt-5 text-xl text-[#B5C6BA] sm:border-t-0 sm:border-l-[3px] sm:pt-0 sm:pl-5 sm:text-left">
+          Não é falta de esforço. É que ninguém te deu uma forma simples de enxergar isso.
+        </p>
+      </Reveal>
     </section>
   );
 }
 
-/* ---------- 3. Agitação ---------- */
-function Agitation() {
+/* ---------- Problem + bridge ---------- */
+function Problem() {
   const pains = [
     "Você não sabe se o problema é vender pouco ou gastar mal",
     "Decisões de comprar, contratar ou investir são tomadas no achismo",
@@ -256,126 +348,163 @@ function Agitation() {
   ];
 
   return (
-    <section className="relative overflow-hidden bg-ink py-28 text-primary-foreground">
-      <div className="blob-dark animate-drift -left-24 -top-24 h-80 w-80 opacity-50" />
-      <div className="blob-dark animate-drift-slow -bottom-32 -right-20 h-96 w-96 opacity-40" />
-
-      <div className="relative mx-auto max-w-5xl px-4 sm:px-6">
-        <Reveal>
-          <h2 className="max-w-3xl text-3xl leading-tight font-extrabold sm:text-4xl">
-            Isso não é um detalhe. É o motivo pelo qual restaurante fecha achando que{" "}
-            <span className="text-leaf">"não estava dando"</span>.
+    <section className="py-[76px] sm:py-[110px]">
+      <div className="mx-auto grid max-w-[1160px] items-center gap-16 px-4 sm:px-6 lg:grid-cols-[0.9fr_1.1fr]">
+        <Reveal className="text-center lg:text-left">
+          <Eyebrow>O problema</Eyebrow>
+          <h2 className="mt-[18px] mb-5 text-[clamp(30px,3.6vw,46px)] leading-[1.12] font-bold tracking-[-0.025em]">
+            Isso não é um detalhe. É o motivo pelo qual restaurante fecha achando que
+            "não estava dando".
           </h2>
-        </Reveal>
-        <Reveal delay={150}>
-          <p className="mt-6 max-w-2xl text-lg text-primary-foreground/70">
+          <p className="text-lg text-ink2">
             Muitas vezes não é o negócio que não dá — é a falta de controle que mascara tudo:
           </p>
         </Reveal>
-
-        <div className="mt-12 grid gap-5 sm:grid-cols-2">
+        <div className="grid gap-3.5">
           {pains.map((pain, i) => (
-            <Reveal key={pain} delay={i * 120}>
-              <div className="flex h-full items-start gap-4 rounded-3xl border border-primary-foreground/10 bg-primary-foreground/5 p-6 backdrop-blur-sm transition-colors hover:border-leaf/40">
-                <span className="icon-chip mt-0.5 h-10 w-10 shrink-0">
-                  <Flame className="h-5 w-5" />
-                </span>
-                <p className="leading-relaxed text-primary-foreground/90">{pain}</p>
+            <Reveal key={pain} delay={i * 100}>
+              <div className="flex items-start gap-[18px] rounded-[18px] border border-line bg-card px-6 py-[22px] text-[17px] font-medium transition duration-250 hover:translate-x-1 hover:border-leaf">
+                <b className="grid h-9 w-9 min-w-9 place-items-center rounded-[10px] bg-herb-l text-sm font-semibold text-leaf">
+                  {String(i + 1).padStart(2, "0")}
+                </b>
+                {pain}
               </div>
             </Reveal>
           ))}
         </div>
       </div>
+
+      <div className="mx-auto mt-16 max-w-[1160px] px-4 sm:px-6">
+        <Reveal>
+          <div className="flex flex-col items-center gap-8 rounded-[28px] bg-[image:var(--grad-box)] p-8 text-center text-white sm:p-12 lg:flex-row lg:items-center lg:justify-between lg:text-left">
+            <p className="max-w-[720px] text-[clamp(22px,2.6vw,32px)] leading-[1.25] font-semibold">
+              O Cookdata transforma nota fiscal em DRE pronto, automaticamente. Você para de
+              trabalhar no escuro.
+            </p>
+            <div className="grid h-[72px] w-[72px] flex-none place-items-center rounded-[20px] bg-white/14">
+              <SunIcon />
+            </div>
+          </div>
+        </Reveal>
+      </div>
     </section>
   );
 }
 
-/* ---------- 4. A virada ---------- */
-function Solution() {
+/* ---------- Features (bento + heatmap) ---------- */
+const HEAT_PALETTE = ["#1E3326", "#24502F", "#2F7A3C", "#4FA83C", "#8FDB72"];
+const HEAT_W = [1, 1, 2, 2, 3, 4, 3];
+// Deterministic 5-week x 7-day heatmap (same feel as the reference's random grid)
+const HEAT_CELLS = Array.from({ length: 35 }, (_, i) => {
+  const d = i % 7;
+  const jitter = ((i * 7 + 3) % 5) - 2; // -2..2 deterministic pseudo-random
+  return Math.max(0, Math.min(4, HEAT_W[d] + (jitter > 0 ? 1 : jitter < -1 ? -1 : 0)));
+});
+
+function Features() {
+  const heatRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const el = heatRef.current;
+    if (!el) return;
+    const obs = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("heat-on");
+            obs.unobserve(entry.target);
+          }
+        }
+      },
+      { threshold: 0.15 },
+    );
+    obs.observe(el);
+    return () => obs.disconnect();
+  }, []);
+
   const features = [
     {
-      icon: FileText,
+      icon: ChartIcon,
       title: "DRE automático",
       desc: "Direto da nota fiscal, sem planilha, sem contador pra isso",
+      wide: true,
     },
     {
-      icon: Banknote,
+      icon: CardIcon,
       title: "Valor líquido real",
       desc: 'Sem estimativa, sem "mais ou menos"',
+      wide: true,
     },
     {
-      icon: Flame,
+      icon: GridIcon,
       title: "Fluxo de caixa em mapa de calor",
       desc: "Veja de cara quais dias pesam mais",
+      wide: false,
     },
     {
-      icon: Mic,
+      icon: MicIcon,
       title: "Lançamento por voz com IA",
       desc: "Fale, o sistema lança e organiza sozinho",
+      wide: false,
     },
     {
-      icon: Wallet,
+      icon: BillIcon,
       title: "Controle de pagamentos e boletos",
       desc: "Tudo num só lugar",
+      wide: false,
     },
   ];
 
   return (
-    <section className="relative py-28">
-      <div className="blob-soft animate-drift-slow -left-32 bottom-0 h-96 w-96" />
-      <div className="relative mx-auto max-w-6xl px-4 sm:px-6">
-        <Reveal>
-          <h2 className="mx-auto max-w-3xl text-center text-3xl leading-tight font-extrabold text-ink sm:text-4xl">
-            O Cookdata transforma <span className="text-gradient-leaf">nota fiscal em DRE pronto</span>, automaticamente. Você para de trabalhar no
-            escuro.
-          </h2>
-        </Reveal>
-        <Reveal delay={150}>
-          <p className="mt-4 text-center text-sm font-semibold tracking-widest text-muted-foreground uppercase">
-            O que ele faz, na prática
-          </p>
+    <section className="bg-bg2 py-[76px] sm:py-[110px]">
+      <div className="mx-auto max-w-[1160px] px-4 sm:px-6">
+        <Reveal className="mx-auto mb-14 max-w-[720px] text-center">
+          <Eyebrow>O que ele faz, na prática</Eyebrow>
         </Reveal>
 
-        <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-[18px] lg:grid-cols-6">
           {features.map((f, i) => (
-            <Reveal key={f.title} delay={i * 100}>
-              <div className="group h-full rounded-[2rem] border border-border bg-card p-8 shadow-sm transition-all hover:-translate-y-1.5 hover:shadow-xl">
-                <span className="icon-chip h-14 w-14">
-                  <f.icon className="h-7 w-7" />
-                </span>
-                <h3 className="mt-6 text-lg font-bold text-ink">{f.title}</h3>
-                <p className="mt-2 leading-relaxed text-muted-foreground">{f.desc}</p>
+            <Reveal
+              key={f.title}
+              delay={i * 80}
+              className={f.wide ? "lg:col-span-3" : "lg:col-span-2"}
+            >
+              <div className="flex h-full flex-col items-center gap-2.5 rounded-[22px] border border-line bg-card p-[30px] text-center lg:items-start lg:text-left">
+                <div className="mb-2 grid h-[46px] w-[46px] place-items-center rounded-[14px] bg-herb-l text-leaf">
+                  <f.icon />
+                </div>
+                <h3 className="text-2xl font-bold tracking-[-0.025em]">{f.title}</h3>
+                <p className="text-ink2">{f.desc}</p>
               </div>
             </Reveal>
           ))}
 
-          {/* Heatmap teaser card */}
-          <Reveal delay={500}>
-            <div className="h-full rounded-[2rem] bg-gradient-to-br from-leaf to-leaf-deep p-8 text-primary-foreground shadow-xl">
-              <p className="text-sm font-semibold tracking-wide uppercase opacity-80">
-                Mapa de calor · caixa
-              </p>
-              <div className="mt-5 grid grid-cols-7 gap-1.5">
-                {Array.from({ length: 28 }).map((_, i) => {
-                  const op = 0.25 + ((i * 37) % 70) / 100;
-                  return (
-                    <div
-                      key={i}
-                      className="heat-cell aspect-square rounded-md bg-primary-foreground"
-                      style={
-                        {
-                          "--cell-opacity": op,
-                          "--cell-delay": `${i * 140}ms`,
-                          opacity: op,
-                        } as CSSProperties
-                      }
-                    />
-                  );
-                })}
+          {/* Heatmap */}
+          <Reveal delay={200} className="lg:col-span-6">
+            <div
+              ref={heatRef}
+              className="grid items-center gap-10 rounded-[26px] bg-dark p-7 text-center text-cream sm:p-10 lg:grid-cols-[0.8fr_1.2fr] lg:text-left"
+            >
+              <div>
+                <Eyebrow light>Mapa de calor · Caixa</Eyebrow>
+                <h3 className="mt-3.5 text-[clamp(28px,3vw,40px)] leading-[1.12] font-bold tracking-[-0.025em]">
+                  Os dias que pesam mais, visíveis de cara.
+                </h3>
               </div>
-              <p className="mt-5 text-sm opacity-90">
-                Os dias que pesam mais, visíveis de cara.
-              </p>
+              <div className="grid grid-cols-7 gap-[7px]" aria-hidden="true">
+                {HEAT_CELLS.map((v, i) => (
+                  <i
+                    key={i}
+                    className="heat-cell"
+                    style={
+                      {
+                        background: HEAT_PALETTE[v],
+                        "--cell-delay": `${i * 25}ms`,
+                      } as CSSProperties
+                    }
+                  />
+                ))}
+              </div>
             </div>
           </Reveal>
         </div>
@@ -384,57 +513,55 @@ function Solution() {
   );
 }
 
-/* ---------- 5. Como funciona ---------- */
-function HowItWorks() {
+/* ---------- Steps ---------- */
+function Steps() {
   const steps = [
     {
-      icon: Camera,
       title: "Você lança",
       desc: "A nota, o pagamento ou o boleto — por foto ou por voz",
     },
     {
-      icon: Sparkles,
       title: "O sistema organiza",
       desc: "Tudo automaticamente, sem você tocar em planilha",
     },
     {
-      icon: ClipboardList,
       title: "Seu DRE fica pronto",
       desc: "Atualizado, sempre que você quiser ver",
     },
   ];
 
   return (
-    <section className="relative bg-cream py-28">
-      <div className="blob-soft animate-drift -right-28 top-16 h-80 w-80" />
-      <div className="relative mx-auto max-w-6xl px-4 sm:px-6">
-        <Reveal>
-          <h2 className="text-center text-3xl font-extrabold text-ink sm:text-4xl">
-            Simples de verdade: <span className="text-gradient-leaf">3 passos</span>
+    <section className="py-[76px] sm:py-[110px]">
+      <div className="mx-auto max-w-[1160px] px-4 sm:px-6">
+        <Reveal className="mx-auto mb-14 max-w-[720px] text-center">
+          <h2 className="text-[clamp(30px,3.6vw,46px)] leading-[1.12] font-bold tracking-[-0.025em]">
+            Simples de verdade: 3 passos
           </h2>
         </Reveal>
 
-        <div className="mt-16 grid gap-10 md:grid-cols-3">
+        <div className="relative grid gap-10 md:grid-cols-3 md:gap-6">
+          <div className="absolute top-[34px] right-[12%] left-[12%] hidden border-t-2 border-dashed border-line md:block" />
           {steps.map((s, i) => (
             <Reveal key={s.title} delay={i * 150}>
-              <div className="relative text-center">
-                <div className="relative mx-auto w-fit">
-                  <span className="icon-chip h-20 w-20">
-                    <s.icon className="h-10 w-10" />
-                  </span>
-                  <span className="absolute -top-2 -right-2 flex h-8 w-8 items-center justify-center rounded-full bg-ink text-sm font-bold text-primary-foreground">
-                    {i + 1}
-                  </span>
+              <div className="relative px-2.5 text-center">
+                <div
+                  className={`mx-auto mb-[22px] grid h-[68px] w-[68px] place-items-center rounded-full text-[26px] font-bold ${
+                    i === steps.length - 1
+                      ? "bg-[image:var(--grad)] text-white"
+                      : "border-2 border-leaf bg-card text-leaf"
+                  }`}
+                >
+                  {i + 1}
                 </div>
-                <h3 className="mt-6 text-xl font-bold text-ink">{s.title}</h3>
-                <p className="mx-auto mt-2 max-w-xs text-muted-foreground">{s.desc}</p>
+                <h3 className="mb-2 text-2xl font-bold tracking-[-0.025em]">{s.title}</h3>
+                <p className="text-ink2">{s.desc}</p>
               </div>
             </Reveal>
           ))}
         </div>
 
         <Reveal delay={300}>
-          <p className="mt-14 text-center text-lg font-medium text-ink">
+          <p className="mx-auto mt-14 max-w-[760px] rounded-[20px] bg-herb-l px-7 py-[22px] text-center text-xl leading-[1.4] font-medium text-herb sm:rounded-full">
             Sem treinamento. Sem curva de aprendizado. Sem precisar contratar ninguém pra
             operar.
           </p>
@@ -444,35 +571,8 @@ function HowItWorks() {
   );
 }
 
-/* ---------- 6. Não é mais um sistema ---------- */
-function NotAnotherSystem() {
-  return (
-    <section className="relative overflow-hidden bg-ink py-28 text-primary-foreground">
-      <div className="blob-dark animate-drift -right-24 -top-24 h-80 w-80 opacity-50" />
-      <div className="relative mx-auto max-w-3xl px-4 sm:px-6 text-center">
-        <Reveal>
-          <h2 className="text-3xl leading-tight font-extrabold sm:text-4xl">
-            Não é <span className="text-leaf">"mais um sistema pra aprender"</span>
-          </h2>
-        </Reveal>
-        <Reveal delay={150}>
-          <p className="mt-8 text-xl leading-relaxed text-primary-foreground/85">
-            Não troca seu sistema atual — só te mostra o que ele nunca mostrou.
-          </p>
-        </Reveal>
-        <Reveal delay={300}>
-          <p className="mt-6 leading-relaxed text-primary-foreground/60">
-            Foi feito por quem também fechou caixa de restaurante sem saber se estava no
-            lucro ou no prejuízo — e resolveu o problema pra si antes de oferecer pra você.
-          </p>
-        </Reveal>
-      </div>
-    </section>
-  );
-}
-
-/* ---------- 7. Diferencial ---------- */
-function Differentiator() {
+/* ---------- Why (dark) + comparison ---------- */
+function Why() {
   const traditional = [
     "Feito pra quem tem financeiro dedicado",
     "Complexo, cheio de campo que você nunca vai usar",
@@ -485,41 +585,59 @@ function Differentiator() {
   ];
 
   return (
-    <section className="relative py-28">
-      <div className="blob-soft animate-drift-slow -left-24 top-20 h-72 w-72" />
-      <div className="relative mx-auto max-w-5xl px-4 sm:px-6">
-        <Reveal>
-          <h2 className="text-center text-3xl font-extrabold text-ink sm:text-4xl">
-            Diferente do que já existe <span className="text-gradient-leaf">no mercado</span>
+    <section className="bg-dark py-[76px] text-cream sm:py-[110px]">
+      <div className="mx-auto max-w-[1160px] px-4 sm:px-6">
+        <Reveal className="mx-auto mb-12 max-w-[760px] text-center">
+          <h2 className="text-[clamp(32px,4vw,52px)] leading-[1.12] font-bold tracking-[-0.025em]">
+            Não é "mais um sistema pra aprender"
           </h2>
+          <p className="mt-[18px] text-xl text-[#B5C6BA]">
+            Não troca seu sistema atual — só te mostra o que ele nunca mostrou.
+          </p>
         </Reveal>
 
-        <div className="mt-14 grid gap-6 md:grid-cols-2">
+        <Reveal>
+          <blockquote className="relative mx-auto mb-24 max-w-[860px] rounded-3xl border border-[#8FDB72]/22 bg-white/4 px-[22px] pt-11 pb-7 text-center text-[clamp(19px,2vw,23px)] leading-[1.55] font-medium sm:px-11 sm:pt-12 sm:pb-10">
+            <span className="absolute -top-7 left-1/2 grid h-14 w-14 -translate-x-1/2 place-items-center rounded-full bg-[image:var(--grad)] text-[44px] leading-[78px] font-bold text-white">
+              “
+            </span>
+            Foi feito por quem também fechou caixa de restaurante sem saber se estava no
+            lucro ou no prejuízo — e resolveu o problema pra si antes de oferecer pra você.
+          </blockquote>
+        </Reveal>
+
+        <Reveal>
+          <h3 className="mb-8 text-center text-[clamp(26px,3vw,36px)] leading-[1.12] font-bold tracking-[-0.025em]">
+            Diferente do que já existe no mercado
+          </h3>
+        </Reveal>
+
+        <div className="mx-auto grid max-w-[980px] gap-5 md:grid-cols-2">
           <Reveal delay={100}>
-            <div className="h-full rounded-[2rem] border border-border bg-muted/50 p-8">
-              <p className="text-sm font-semibold tracking-widest text-muted-foreground uppercase">
-                Sistemas tradicionais
-              </p>
-              <ul className="mt-6 space-y-4">
-                {traditional.map((t) => (
-                  <li key={t} className="flex items-start gap-3 text-muted-foreground">
-                    <span className="mt-1 h-2 w-2 shrink-0 rounded-full bg-muted-foreground/40" />
-                    {t}
+            <div className="h-full rounded-3xl bg-[#172A1E] p-[34px] text-[#8FA396]">
+              <h4 className="mb-[22px] text-center text-xs font-bold tracking-[0.14em] md:text-left">
+                SISTEMAS TRADICIONAIS
+              </h4>
+              <ul className="grid gap-4">
+                {traditional.map((item) => (
+                  <li key={item} className="flex gap-3 text-[17px]">
+                    <XIcon className="mt-0.5 flex-none" />
+                    {item}
                   </li>
                 ))}
               </ul>
             </div>
           </Reveal>
-          <Reveal delay={250}>
-            <div className="h-full rounded-[2rem] bg-gradient-to-br from-leaf to-leaf-deep p-8 text-primary-foreground shadow-xl">
-              <p className="text-sm font-semibold tracking-widest uppercase opacity-80">
-                Cookdata
-              </p>
-              <ul className="mt-6 space-y-4">
-                {cookdata.map((t) => (
-                  <li key={t} className="flex items-start gap-3 font-medium">
-                    <Check className="mt-0.5 h-5 w-5 shrink-0" />
-                    {t}
+          <Reveal delay={200}>
+            <div className="h-full rounded-3xl bg-cream p-[34px] text-ink shadow-[0_0_0_3px_var(--leaf)]">
+              <h4 className="mb-[22px] text-center text-xs font-bold tracking-[0.14em] text-leaf md:text-left">
+                COOKDATA
+              </h4>
+              <ul className="grid gap-4">
+                {cookdata.map((item) => (
+                  <li key={item} className="flex gap-3 text-[17px]">
+                    <CheckIcon className="mt-0.5 flex-none" />
+                    {item}
                   </li>
                 ))}
               </ul>
@@ -531,72 +649,67 @@ function Differentiator() {
   );
 }
 
-/* ---------- 9. FAQ ---------- */
+/* ---------- FAQ ---------- */
 function FAQ() {
   const items = [
     {
-      q: "Preciso trocar o sistema que já uso?",
+      q: '"Preciso trocar o sistema que já uso?"',
       a: "Não. O Cookdata entra em conjunto com o que você já opera — sem migração.",
     },
     {
-      q: "Vou precisar de treinamento?",
+      q: '"Vou precisar de treinamento?"',
       a: "Não. O lançamento por voz e por foto elimina a curva de aprendizado.",
     },
     {
-      q: "Como sei que o número vai estar certo?",
+      q: '"Como sei que o número vai estar certo?"',
       a: "O DRE é montado automaticamente a partir da própria nota fiscal e dos lançamentos — sem cálculo manual, sem margem pra erro de digitação.",
     },
   ];
 
   return (
-    <section className="relative bg-cream py-28">
-      <div className="blob-soft animate-drift -right-24 bottom-10 h-72 w-72" />
-      <div className="relative mx-auto max-w-3xl px-4 sm:px-6">
-        <Reveal>
-          <h2 className="text-center text-3xl font-extrabold text-ink sm:text-4xl">
-            Perguntas de quem está <span className="text-gradient-leaf">quase decidindo</span>
+    <section className="py-[76px] sm:py-[110px]">
+      <div className="mx-auto max-w-[820px] px-4 sm:px-6">
+        <Reveal className="mx-auto mb-14 max-w-[720px] text-center">
+          <h2 className="text-[clamp(30px,3.6vw,46px)] leading-[1.12] font-bold tracking-[-0.025em]">
+            Perguntas de quem está quase decidindo
           </h2>
         </Reveal>
-        <div className="mt-12 space-y-4">
-          {items.map((item, i) => (
-            <Reveal key={item.q} delay={i * 120}>
-              <details className="group rounded-3xl border border-border bg-card p-6 shadow-sm open:shadow-md">
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-lg font-semibold text-ink [&::-webkit-details-marker]:hidden">
-                  "{item.q}"
-                  <span className="icon-chip h-9 w-9 shrink-0 transition-transform group-open:rotate-45">
-                    <ArrowRight className="h-4 w-4 -rotate-45" />
-                  </span>
-                </summary>
-                <p className="mt-4 leading-relaxed text-muted-foreground">{item.a}</p>
-              </details>
-            </Reveal>
-          ))}
-        </div>
+        {items.map((item, i) => (
+          <Reveal key={item.q} delay={i * 80}>
+            <details
+              className="group mb-3.5 overflow-hidden rounded-[18px] border border-line bg-card"
+              open={i === 0}
+            >
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-7 py-6 text-xl font-semibold [&::-webkit-details-marker]:hidden">
+                {item.q}
+                <span className="text-[28px] font-normal text-leaf transition duration-200 group-open:rotate-45">
+                  +
+                </span>
+              </summary>
+              <p className="px-7 pb-6 text-ink2">{item.a}</p>
+            </details>
+          </Reveal>
+        ))}
       </div>
     </section>
   );
 }
 
-/* ---------- 10. CTA final ---------- */
-function FinalCTA() {
+/* ---------- Final CTA ---------- */
+function Final() {
   return (
-    <section id="comecar" className="relative overflow-hidden bg-ink py-32 text-primary-foreground">
-      <div className="blob-dark animate-drift -left-28 -top-28 h-96 w-96 opacity-60" />
-      <div className="blob-dark animate-drift-slow -bottom-36 -right-28 h-[26rem] w-[26rem] opacity-50" />
-      <div className="blob animate-drift left-1/3 bottom-0 h-48 w-48 opacity-30" />
-
-      <div className="relative mx-auto max-w-3xl px-4 sm:px-6 text-center">
+    <section className="pb-[110px]">
+      <div className="mx-auto max-w-[1160px] px-4 sm:px-6">
         <Reveal>
-          <img src={logoAsset.url} alt="" className="mx-auto h-16 w-16" />
-        </Reveal>
-        <Reveal delay={120}>
-          <h2 className="mt-8 text-3xl leading-tight font-extrabold sm:text-5xl">
-            Pare de fechar o mês sem saber se <span className="text-leaf">ganhou ou perdeu</span>.
-          </h2>
-        </Reveal>
-        <Reveal delay={260}>
-          <div className="mt-12">
-            <CTAButton dark>Quero ver meu DRE pronto em segundos</CTAButton>
+          <div className="relative overflow-hidden rounded-[32px] bg-[image:var(--grad-box)] px-[22px] py-14 text-center text-white sm:px-10 sm:py-20">
+            <span className="absolute -top-[160px] -left-[140px] h-[420px] w-[420px] rounded-full border-2 border-white/18" />
+            <span className="absolute -right-[90px] -bottom-[130px] h-[300px] w-[300px] rounded-full border-2 border-white/18" />
+            <h2 className="relative mx-auto mb-[34px] max-w-[820px] text-[clamp(32px,4.4vw,58px)] leading-[1.12] font-bold tracking-[-0.025em]">
+              Pare de fechar o mês sem saber se ganhou ou perdeu.
+            </h2>
+            <div className="relative">
+              <CTAButton dark>Quero ver meu DRE pronto em segundos</CTAButton>
+            </div>
           </div>
         </Reveal>
       </div>
@@ -607,10 +720,10 @@ function FinalCTA() {
 /* ---------- Footer ---------- */
 function Footer() {
   return (
-    <footer className="border-t border-primary-foreground/10 bg-ink py-10 text-primary-foreground/60">
-      <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-6 px-4 sm:px-6 sm:flex-row">
-        <Logo dark />
-        <p className="text-sm">© {new Date().getFullYear()} Cookdata. Todos os direitos reservados.</p>
+    <footer className="border-t border-line py-8 text-sm text-ink2">
+      <div className="mx-auto flex max-w-[1160px] flex-wrap items-center justify-between gap-4 px-4 sm:px-6">
+        <Logo className="text-lg" />
+        <span>© 2026 Cookdata. Todos os direitos reservados.</span>
       </div>
     </footer>
   );
