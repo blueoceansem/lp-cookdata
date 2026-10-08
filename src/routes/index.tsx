@@ -184,7 +184,7 @@ function CTAButton({ children, dark = false }: { children: ReactNode; dark?: boo
   return (
     <a
       href={SIGNUP_URL}
-      className={`inline-flex w-full items-center justify-center gap-2.5 rounded-full px-6 py-4 text-[15px] font-semibold text-white no-underline transition duration-200 hover:-translate-y-0.5 hover:brightness-108 sm:w-auto sm:px-[26px] ${
+      className={`inline-flex w-full items-center justify-center gap-2 rounded-full px-4 py-3.5 text-[13px] font-semibold text-white no-underline transition duration-200 hover:-translate-y-0.5 hover:brightness-108 sm:w-auto sm:gap-2.5 sm:px-[26px] sm:py-4 sm:text-[15px] ${
         dark ? "bg-dark hover:bg-black" : "bg-[image:var(--grad)] shadow-[0_8px_24px_-8px_rgba(60,150,50,0.55)]"
       }`}
     >
@@ -235,20 +235,25 @@ function Hero() {
       <div className="blob -top-[140px] -right-[160px] -z-10 h-[520px] w-[520px]" />
       <div className="blob blob-b2 -bottom-[120px] -left-[200px] -z-10 h-[380px] w-[380px]" />
 
-      <div className="mx-auto grid max-w-[1160px] items-center gap-14 px-4 sm:px-6 lg:grid-cols-[1.05fr_0.95fr]">
+      <div className="mx-auto grid max-w-[1160px] items-center gap-[70px] px-4 sm:px-6 lg:grid-cols-[1.05fr_0.95fr] lg:gap-14">
         <div className="text-center lg:text-left">
           <Reveal>
             <Eyebrow>DRE automático para restaurantes</Eyebrow>
           </Reveal>
           <Reveal delay={120}>
-            <h1 className="mt-5 mb-[22px] text-[clamp(40px,5.4vw,68px)] leading-[1.12] font-bold tracking-[-0.025em]">
-              Seu restaurante trabalha todo dia.
-              <br />
-              <span className="text-gradient-leaf">Você não sabe se ganha ou perde.</span>
+            <h1 className="mt-4 mb-[22px] text-[clamp(28px,3vw,40px)] leading-[1.18] font-bold tracking-[-0.022em]">
+              <span className="mx-auto block max-w-[20ch] text-balance lg:mx-0">
+                Seu restaurante trabalha todo dia.
+              </span>
+              <span className="text-gradient-leaf mx-auto mt-1 block max-w-[20ch] text-balance lg:mx-0">
+                Você não sabe se ganha ou perde.
+              </span>
             </h1>
           </Reveal>
           <Reveal delay={240}>
-            <p className="mb-[34px] text-xl text-ink2">Sem DRE, o resultado do mês é um chute.</p>
+            <p className="mx-auto mb-[30px] max-w-[38ch] text-[16px] leading-[1.55] text-ink2 lg:mx-0 lg:text-lg">
+              Sem DRE, o resultado do mês é um chute.
+            </p>
           </Reveal>
           <Reveal delay={360}>
             <CTAButton>Quero saber se estou lucrando de verdade</CTAButton>
@@ -256,7 +261,7 @@ function Hero() {
         </div>
 
         {/* DRE card */}
-        <Reveal delay={300}>
+        <Reveal delay={300} className="lg:pt-7">
           <div className="relative">
             <div className="relative rounded-3xl bg-card p-[26px] shadow-[0_30px_60px_-30px_rgba(15,30,21,0.35),0_0_0_1px_var(--line)]">
               <div className="mb-[18px] flex items-center justify-between text-[13px] text-ink2">
@@ -299,7 +304,7 @@ function Hero() {
             </div>
 
             {/* floating: voice wave */}
-            <div className="absolute -bottom-[34px] left-2 flex items-center gap-3 rounded-2xl bg-dark px-4 py-3.5 text-cream shadow-[0_20px_40px_-20px_rgba(0,0,0,0.5)] sm:-left-[34px] sm:-bottom-[30px]">
+            <div className="absolute -bottom-[72px] left-2 flex items-center gap-3 rounded-2xl bg-dark px-4 py-3.5 text-cream shadow-[0_20px_40px_-20px_rgba(0,0,0,0.5)] sm:-bottom-[30px] sm:-left-[34px]">
               <span className="grid h-[34px] w-[34px] flex-none place-items-center rounded-full bg-leaf">
                 <MicIcon className="h-4 w-4 text-white" />
               </span>
