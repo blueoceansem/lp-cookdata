@@ -32,38 +32,55 @@
   --color-input: var(--input);
   --color-ring: var(--ring);
   --color-ring-offset-background: var(--background);
-  --color-leaf: var(--leaf);
-  --color-leaf-deep: var(--leaf-deep);
+  /* Cookdata v2 palette */
+  --color-bg: var(--bg);
+  --color-bg2: var(--bg2);
   --color-ink: var(--ink);
+  --color-ink2: var(--ink2);
+  --color-line: var(--line);
+  --color-leaf: var(--leaf);
+  --color-herb: var(--herb);
+  --color-herb-l: var(--herb-l);
+  --color-dark: var(--dark);
   --color-cream: var(--cream);
   --font-sans: "Poppins", ui-sans-serif, system-ui, sans-serif;
 }
 
 :root {
   --radius: 0.625rem;
-  --background: oklch(0.985 0.004 95);
-  --foreground: oklch(0.18 0.02 150);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.18 0.02 150);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.18 0.02 150);
-  --primary: oklch(0.66 0.19 140);
-  --primary-foreground: oklch(0.99 0.01 140);
-  --secondary: oklch(0.95 0.03 140);
-  --secondary-foreground: oklch(0.3 0.08 145);
-  --muted: oklch(0.955 0.015 130);
-  --muted-foreground: oklch(0.5 0.03 150);
-  --accent: oklch(0.94 0.05 140);
-  --accent-foreground: oklch(0.3 0.08 145);
-  --destructive: oklch(0.577 0.245 27.325);
-  --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(0.91 0.02 140);
-  --input: oklch(0.91 0.02 140);
-  --ring: oklch(0.66 0.19 140);
-  --leaf: oklch(0.72 0.19 140);
-  --leaf-deep: oklch(0.45 0.13 150);
-  --ink: oklch(0.16 0.02 150);
-  --cream: oklch(0.975 0.012 110);
+  /* shadcn base (used by error/404 screens) */
+  --background: #fafaf5;
+  --foreground: #0f1e15;
+  --card: #ffffff;
+  --card-foreground: #0f1e15;
+  --popover: #ffffff;
+  --popover-foreground: #0f1e15;
+  --primary: #5dbb3f;
+  --primary-foreground: #ffffff;
+  --secondary: #f1f5ec;
+  --secondary-foreground: #1f6e3c;
+  --muted: #f1f5ec;
+  --muted-foreground: #5b6a60;
+  --accent: #e3f3dc;
+  --accent-foreground: #1f6e3c;
+  --destructive: #b4473a;
+  --destructive-foreground: #ffffff;
+  --border: #dce7d6;
+  --input: #dce7d6;
+  --ring: #5dbb3f;
+  /* Cookdata v2 */
+  --bg: #fafaf5;
+  --bg2: #f1f5ec;
+  --ink: #0f1e15;
+  --ink2: #5b6a60;
+  --line: #dce7d6;
+  --leaf: #5dbb3f;
+  --herb: #1f6e3c;
+  --herb-l: #e3f3dc;
+  --dark: #0f1e15;
+  --cream: #f8fcf5;
+  --grad: linear-gradient(120deg, #5dbb3f, #1f6e3c);
+  --grad-box: linear-gradient(140deg, #5dbb3f, #1f5a33);
 }
 
 @layer base {
@@ -76,179 +93,102 @@
   }
 
   body {
-    background-color: var(--color-background);
-    color: var(--color-foreground);
+    background-color: var(--bg);
+    color: var(--ink);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
   }
 }
 
-/* ---------- Cookdata design language ---------- */
+/* ---------- Cookdata v2 design language ---------- */
 
-@layer utilities {
-  /* Organic blob shapes, like the reference site */
-  .blob {
-    position: absolute;
-    border-radius: 32% 68% 62% 38% / 45% 40% 60% 55%;
-    background: linear-gradient(
-      135deg,
-      oklch(0.78 0.18 140 / 0.9),
-      oklch(0.55 0.16 145 / 0.9)
-    );
-    filter: blur(2px);
-    pointer-events: none;
-  }
+/* Gradient text */
+.text-gradient-leaf {
+  background: var(--grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
 
-  .blob-soft {
-    position: absolute;
-    border-radius: 40% 60% 55% 45% / 50% 45% 55% 50%;
-    background: linear-gradient(
-      150deg,
-      oklch(0.85 0.12 140 / 0.35),
-      oklch(0.6 0.15 145 / 0.25)
-    );
-    pointer-events: none;
-  }
+/* Organic blobs */
+.blob {
+  position: absolute;
+  border-radius: 58% 42% 55% 45% / 50% 60% 40% 50%;
+  background: linear-gradient(
+    135deg,
+    rgba(150, 215, 120, 0.55),
+    rgba(60, 150, 70, 0.35)
+  );
+  pointer-events: none;
+}
 
-  .blob-dark {
-    position: absolute;
-    border-radius: 35% 65% 60% 40% / 48% 42% 58% 52%;
-    background: linear-gradient(
-      140deg,
-      oklch(0.75 0.19 140),
-      oklch(0.42 0.12 150)
-    );
-    pointer-events: none;
-  }
-
-  .text-gradient-leaf {
-    background: linear-gradient(120deg, oklch(0.7 0.19 140), oklch(0.48 0.14 148));
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-  }
+.blob-b2 {
+  background: linear-gradient(
+    150deg,
+    rgba(190, 230, 170, 0.45),
+    rgba(90, 170, 90, 0.2)
+  );
 }
 
 /* Entrance reveal */
 .reveal {
   opacity: 0;
-  transform: translateY(36px);
+  transform: translateY(24px);
   transition:
-    opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    opacity 0.7s cubic-bezier(0.2, 0.8, 0.2, 1),
+    transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
   transition-delay: var(--reveal-delay, 0ms);
 }
 
 .reveal.is-visible {
   opacity: 1;
-  transform: translateY(0);
+  transform: none;
 }
 
-/* Floating blobs */
-@keyframes drift {
+/* DRE bar grow */
+@keyframes grow {
+  to {
+    width: 68%;
+  }
+}
+
+.bar-grow {
+  animation: grow 1.6s 0.4s forwards cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* Voice wave */
+@keyframes wave {
   0%,
   100% {
-    transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
-  }
-  33% {
-    transform: translate3d(14px, -22px, 0) rotate(6deg) scale(1.04);
-  }
-  66% {
-    transform: translate3d(-12px, 12px, 0) rotate(-5deg) scale(0.97);
-  }
-}
-
-.animate-drift {
-  animation: drift 14s ease-in-out infinite;
-}
-
-.animate-drift-slow {
-  animation: drift 22s ease-in-out infinite reverse;
-}
-
-/* Icon micro-animations */
-@keyframes icon-bob {
-  0%,
-  100% {
-    transform: translateY(0);
+    height: 5px;
   }
   50% {
-    transform: translateY(-6px);
+    height: 20px;
   }
 }
 
-@keyframes icon-pulse-ring {
-  0% {
-    box-shadow: 0 0 0 0 oklch(0.66 0.19 140 / 0.35);
-  }
-  70% {
-    box-shadow: 0 0 0 14px oklch(0.66 0.19 140 / 0);
-  }
-  100% {
-    box-shadow: 0 0 0 0 oklch(0.66 0.19 140 / 0);
-  }
+.wave-bar {
+  width: 3px;
+  background: var(--cream);
+  border-radius: 2px;
+  animation: wave 1s infinite ease-in-out;
 }
 
-@keyframes icon-wiggle {
-  0%,
-  100% {
-    transform: rotate(0deg);
-  }
-  25% {
-    transform: rotate(-8deg);
-  }
-  75% {
-    transform: rotate(8deg);
-  }
-}
-
-.icon-chip {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 28% 72% 65% 35% / 55% 45% 60% 40%;
-  background: linear-gradient(140deg, oklch(0.72 0.19 140), oklch(0.5 0.15 147));
-  color: oklch(0.99 0.01 140);
-  animation: icon-pulse-ring 3s ease-out infinite;
-}
-
-.icon-chip > svg {
-  animation: icon-bob 3.2s ease-in-out infinite;
-}
-
-.icon-chip:hover > svg {
-  animation: icon-wiggle 0.5s ease-in-out;
-}
-
-/* Heatmap cells shimmer */
-@keyframes cell-glow {
-  0%,
-  100% {
-    opacity: var(--cell-opacity, 0.5);
-  }
-  50% {
-    opacity: calc(var(--cell-opacity, 0.5) * 0.55);
-  }
-}
-
+/* Heatmap cells */
 .heat-cell {
-  animation: cell-glow 4s ease-in-out infinite;
-  animation-delay: var(--cell-delay, 0ms);
+  aspect-ratio: 1;
+  border-radius: 8px;
+  opacity: 0;
+  transform: scale(0.6);
+  transition:
+    opacity 0.5s,
+    transform 0.5s;
+  transition-delay: var(--cell-delay, 0ms);
 }
 
-/* Marquee-ish soft pulse for CTA */
-@keyframes cta-breathe {
-  0%,
-  100% {
-    transform: scale(1);
-  }
-  50% {
-    transform: scale(1.02);
-  }
-}
-
-.animate-cta {
-  animation: cta-breathe 2.8s ease-in-out infinite;
+.heat-on .heat-cell {
+  opacity: 1;
+  transform: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -257,12 +197,13 @@
     transform: none;
     transition: none;
   }
-  .animate-drift,
-  .animate-drift-slow,
-  .icon-chip,
-  .icon-chip > svg,
-  .heat-cell,
-  .animate-cta {
+  .bar-grow,
+  .wave-bar {
     animation: none;
+  }
+  .heat-cell {
+    opacity: 1;
+    transform: none;
+    transition: none;
   }
 }
