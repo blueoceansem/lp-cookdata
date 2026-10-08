@@ -95,7 +95,7 @@ function CTAButton({ children, dark = false }: { children: ReactNode; dark?: boo
   return (
     <a
       href="#comecar"
-      className={`animate-cta group inline-flex items-center gap-3 rounded-full px-8 py-4 text-base font-semibold shadow-xl transition-transform hover:scale-105 ${
+      className={`animate-cta group inline-flex items-center gap-3 rounded-full px-6 py-3.5 text-sm font-semibold shadow-xl transition-transform hover:scale-105 sm:px-8 sm:py-4 sm:text-base ${
         dark
           ? "bg-primary-foreground text-leaf-deep"
           : "bg-gradient-to-r from-leaf to-leaf-deep text-primary-foreground"
@@ -168,7 +168,7 @@ function Hero() {
           </Reveal>
           <Reveal delay={240}>
             <p className="mt-5 max-w-md text-base leading-relaxed text-muted-foreground sm:text-lg">
-              Sem DRE, o resultado do mês é sempre um chute.
+              Sem DRE, o resultado do mês é um chute.
             </p>
           </Reveal>
           <Reveal delay={360}>
