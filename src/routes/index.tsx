@@ -260,7 +260,7 @@ function Agitation() {
       <div className="blob-dark animate-drift -left-24 -top-24 h-80 w-80 opacity-50" />
       <div className="blob-dark animate-drift-slow -bottom-32 -right-20 h-96 w-96 opacity-40" />
 
-      <div className="relative mx-auto max-w-5xl px-6">
+      <div className="relative mx-auto max-w-5xl px-4 sm:px-6">
         <Reveal>
           <h2 className="max-w-3xl text-3xl leading-tight font-extrabold sm:text-4xl">
             Isso não é um detalhe. É o motivo pelo qual restaurante fecha achando que{" "}
@@ -323,7 +323,7 @@ function Solution() {
   return (
     <section className="relative py-28">
       <div className="blob-soft animate-drift-slow -left-32 bottom-0 h-96 w-96" />
-      <div className="relative mx-auto max-w-6xl px-6">
+      <div className="relative mx-auto max-w-6xl px-4 sm:px-6">
         <Reveal>
           <h2 className="mx-auto max-w-3xl text-center text-3xl leading-tight font-extrabold text-ink sm:text-4xl">
             O Cookdata transforma <span className="text-gradient-leaf">nota fiscal em DRE pronto</span>, automaticamente. Você para de trabalhar no
@@ -407,7 +407,7 @@ function HowItWorks() {
   return (
     <section className="relative bg-cream py-28">
       <div className="blob-soft animate-drift -right-28 top-16 h-80 w-80" />
-      <div className="relative mx-auto max-w-6xl px-6">
+      <div className="relative mx-auto max-w-6xl px-4 sm:px-6">
         <Reveal>
           <h2 className="text-center text-3xl font-extrabold text-ink sm:text-4xl">
             Simples de verdade: <span className="text-gradient-leaf">3 passos</span>
@@ -487,7 +487,7 @@ function Differentiator() {
   return (
     <section className="relative py-28">
       <div className="blob-soft animate-drift-slow -left-24 top-20 h-72 w-72" />
-      <div className="relative mx-auto max-w-5xl px-6">
+      <div className="relative mx-auto max-w-5xl px-4 sm:px-6">
         <Reveal>
           <h2 className="text-center text-3xl font-extrabold text-ink sm:text-4xl">
             Diferente do que já existe <span className="text-gradient-leaf">no mercado</span>
@@ -551,7 +551,7 @@ function FAQ() {
   return (
     <section className="relative bg-cream py-28">
       <div className="blob-soft animate-drift -right-24 bottom-10 h-72 w-72" />
-      <div className="relative mx-auto max-w-3xl px-6">
+      <div className="relative mx-auto max-w-3xl px-4 sm:px-6">
         <Reveal>
           <h2 className="text-center text-3xl font-extrabold text-ink sm:text-4xl">
             Perguntas de quem está <span className="text-gradient-leaf">quase decidindo</span>
