@@ -398,7 +398,7 @@ const HEAT_W = [1, 1, 2, 2, 3, 4, 3];
 const HEAT_CELLS = Array.from({ length: 35 }, (_, i) => {
   const d = i % 7;
   const jitter = ((i * 7 + 3) % 5) - 2; // -2..2 deterministic pseudo-random
-  return Math.max(0, Math.min(4, HEAT_W[d] + (jitter > 0 ? 1 : jitter < -1 ? -1 : 0)));
+  return Math.max(0, Math.min(4, HEAT_W[d]! + (jitter > 0 ? 1 : jitter < -1 ? -1 : 0)));
 });
 
 function Features() {
