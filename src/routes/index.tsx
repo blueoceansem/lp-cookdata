@@ -1,7 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useRef, type CSSProperties, type ReactNode } from "react";
 
-import logoAsset from "@/assets/cookdata-icon.png.asset.json";
 
 const SIGNUP_URL = "https://cookdata.app/auth?mode=signup";
 
@@ -158,11 +157,10 @@ function CheckIcon({ className = "" }: { className?: string }) {
 }
 
 /* ---------- Shared bits ---------- */
-function Logo({ className = "text-[22px]" }: { className?: string }) {
+function Logo() {
   return (
-    <a href="#" className={`flex items-center gap-2.5 font-bold no-underline ${className}`}>
-      <img src={logoAsset.url} alt="" width={30} height={30} className="h-[30px] w-[30px]" />
-      Cookdata
+    <a href="#" className="inline-flex shrink-0">
+      <img src="/cookdata-logo.png" alt="Cookdata" width={2084} height={835} className="h-10 w-auto" />
     </a>
   );
 }
@@ -727,7 +725,7 @@ function Footer() {
   return (
     <footer className="border-t border-line py-8 text-sm text-ink2">
       <div className="mx-auto flex max-w-[1160px] flex-wrap items-center justify-between gap-4 px-4 sm:px-6">
-        <Logo className="text-lg" />
+        <Logo />
         <span>© 2026 Cookdata. Todos os direitos reservados.</span>
       </div>
     </footer>
